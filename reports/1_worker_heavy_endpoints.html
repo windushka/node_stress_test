@@ -1,0 +1,96 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Benchmark Resource Report</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 24px; }
+    .row { display: flex; gap: 24px; flex-wrap: wrap; }
+    .card { border: 1px solid #ddd; border-radius: 8px; padding: 12px; }
+    canvas { width: 560px; height: 240px; }
+    h2 { margin: 0 0 8px 0; font-size: 16px; }
+    .meta { margin-bottom: 16px; color: #444; font-size: 14px; }
+  </style>
+  </head>
+  <body>
+    <h1>Benchmark Resource Report</h1>
+    <div class="meta" id="meta"></div>
+    <div class="row">
+      <div class="card"><h2>CPU %</h2><canvas id="cpu"></canvas></div>
+      <div class="card"><h2>Memory %</h2><canvas id="mem"></canvas></div>
+      <div class="card"><h2>Network (bytes/s)</h2><canvas id="net"></canvas></div>
+      <div class="card"><h2>Disk (bytes/s)</h2><canvas id="disk"></canvas></div>
+    </div>
+    <script>
+      const payload = {"series":{"samples":[{"t":1.002,"cpuPct":100,"memPct":33.20375964810155,"netRxBps":33109.89010989011,"netTxBps":38321.67832167832,"diskReadBps":69562.43756243757,"diskWriteBps":0},{"t":2.003,"cpuPct":100,"memPct":33.12727591622308,"netRxBps":30856.14385614386,"netTxBps":30904.095904095906,"diskReadBps":0,"diskWriteBps":331444.5554445555},{"t":3.003,"cpuPct":100,"memPct":33.444960660100286,"netRxBps":6903,"netTxBps":47657,"diskReadBps":0,"diskWriteBps":49152},{"t":4.004,"cpuPct":100,"memPct":33.71393618603892,"netRxBps":174285.71428571432,"netTxBps":64089.910089910096,"diskReadBps":0,"diskWriteBps":143216.78321678322},{"t":5.007,"cpuPct":100,"memPct":34.05753892401484,"netRxBps":211761.71485543373,"netTxBps":156391.82452642077,"diskReadBps":0,"diskWriteBps":73507.47756729812},{"t":6.008,"cpuPct":84.70588235294117,"memPct":34.21944699648067,"netRxBps":195884.11588411592,"netTxBps":230619.38061938065,"diskReadBps":245514.48551448554,"diskWriteBps":126849.15084915086},{"t":7.009,"cpuPct":97.5,"memPct":34.13270354969036,"netRxBps":63454.54545454546,"netTxBps":120559.44055944057,"diskReadBps":0,"diskWriteBps":94113.88611388612},{"t":8.01,"cpuPct":75,"memPct":34.12239497899323,"netRxBps":33247.75224775225,"netTxBps":86565.43456543458,"diskReadBps":0,"diskWriteBps":151400.59940059943},{"t":9.01,"cpuPct":86.82634730538922,"memPct":34.090834141693016,"netRxBps":58121,"netTxBps":684528,"diskReadBps":0,"diskWriteBps":151552},{"t":10.011,"cpuPct":85.88957055214725,"memPct":34.30794925154158,"netRxBps":61328.671328671335,"netTxBps":130867.13286713288,"diskReadBps":0,"diskWriteBps":2631096.9030969036},{"t":11.012,"cpuPct":93.45238095238095,"memPct":34.21221634025709,"netRxBps":24351.648351648353,"netTxBps":211327.67232767236,"diskReadBps":69562.43756243757,"diskWriteBps":163676.3236763237},{"t":12.013,"cpuPct":84.4155844155844,"memPct":34.376322923061174,"netRxBps":135758.24175824178,"netTxBps":68748.25174825176,"diskReadBps":0,"diskWriteBps":135032.96703296705},{"t":13.014,"cpuPct":80.11049723756906,"memPct":34.31708528339165,"netRxBps":208247.75224775227,"netTxBps":478381.6183816184,"diskReadBps":0,"diskWriteBps":90021.97802197804},{"t":14.017,"cpuPct":76.96629213483146,"memPct":34.45075471195728,"netRxBps":189052.8414755733,"netTxBps":170838.48454636094,"diskReadBps":0,"diskWriteBps":81674.97507477568},{"t":15.017,"cpuPct":83.72093023255813,"memPct":34.37102207035673,"netRxBps":94206,"netTxBps":263904,"diskReadBps":16384,"diskWriteBps":61440},{"t":16.019,"cpuPct":76.60818713450293,"memPct":34.398234742765744,"netRxBps":132745.5089820359,"netTxBps":58885.22954091816,"diskReadBps":0,"diskWriteBps":73580.8383233533},{"t":17.019,"cpuPct":86.16352201257862,"memPct":34.18686018768927,"netRxBps":49587,"netTxBps":448419,"diskReadBps":90112,"diskWriteBps":126976},{"t":18.021,"cpuPct":80.12048192771084,"memPct":34.32052961625491,"netRxBps":62707.58483033932,"netTxBps":346321.35728542914,"diskReadBps":0,"diskWriteBps":253445.10978043912},{"t":19.024,"cpuPct":81.46067415730337,"memPct":34.375174812106756,"netRxBps":23124.626121635098,"netTxBps":72146.56031904288,"diskReadBps":0,"diskWriteBps":122512.46261216352},{"t":20.026,"cpuPct":72.88135593220339,"memPct":34.158987962178784,"netRxBps":44670.658682634734,"netTxBps":146427.14570858283,"diskReadBps":0,"diskWriteBps":179864.27145708582},{"t":21.027,"cpuPct":82.48587570621469,"memPct":34.34605676407126,"netRxBps":267779.2207792208,"netTxBps":191627.37262737265,"diskReadBps":0,"diskWriteBps":122757.24275724277},{"t":22.032,"cpuPct":98.4375,"memPct":34.286330566548784,"netRxBps":169690.5472636816,"netTxBps":88546.26865671642,"diskReadBps":0,"diskWriteBps":61134.328358208964},{"t":23.032,"cpuPct":94.63087248322147,"memPct":34.38426198817153,"netRxBps":110994,"netTxBps":175839,"diskReadBps":299008,"diskWriteBps":176128},{"t":24.033,"cpuPct":100,"memPct":34.06845819202815,"netRxBps":61519.48051948052,"netTxBps":64086.9130869131,"diskReadBps":0,"diskWriteBps":110481.51848151849},{"t":25.034,"cpuPct":100,"memPct":34.241138965151414,"netRxBps":26020.979020979023,"netTxBps":179322.67732267734,"diskReadBps":0,"diskWriteBps":126849.15084915086},{"t":26.035,"cpuPct":100,"memPct":34.20234747162761,"netRxBps":45972.02797202798,"netTxBps":697938.061938062,"diskReadBps":0,"diskWriteBps":139124.87512487514},{"t":27.036,"cpuPct":100,"memPct":34.31041646869895,"netRxBps":62889.110889110896,"netTxBps":162255.74425574427,"diskReadBps":0,"diskWriteBps":4202389.610389611},{"t":28.038,"cpuPct":100,"memPct":34.162456722934685,"netRxBps":157432.13572854293,"netTxBps":73638.72255489022,"diskReadBps":0,"diskWriteBps":159425.1497005988},{"t":29.038,"cpuPct":100,"memPct":34.370142666221426,"netRxBps":215832,"netTxBps":256705,"diskReadBps":69632,"diskWriteBps":122880},{"t":30.039,"cpuPct":100,"memPct":34.149656507187544,"netRxBps":161482.5174825175,"netTxBps":259765.23476523478,"diskReadBps":139124.87512487514,"diskWriteBps":572867.1328671329},{"t":31.04,"cpuPct":100,"memPct":34.23864732010139,"netRxBps":110826.17382617384,"netTxBps":727052.9470529471,"diskReadBps":0,"diskWriteBps":196411.58841158843},{"t":32.043,"cpuPct":100,"memPct":34.20151692327761,"netRxBps":88177.46759720838,"netTxBps":200747.7567298106,"diskReadBps":0,"diskWriteBps":159266.2013958126},{"t":33.043,"cpuPct":100,"memPct":33.96903666895393,"netRxBps":15493,"netTxBps":73748,"diskReadBps":0,"diskWriteBps":196608},{"t":34.043,"cpuPct":100,"memPct":34.276046423744305,"netRxBps":39003,"netTxBps":86504,"diskReadBps":0,"diskWriteBps":118784},{"t":35.045,"cpuPct":100,"memPct":34.10734739712254,"netRxBps":4543.912175648703,"netTxBps":97267.46506986028,"diskReadBps":0,"diskWriteBps":98107.78443113773},{"t":36.046,"cpuPct":100,"memPct":34.41479685398056,"netRxBps":5368.631368631369,"netTxBps":145744.25574425576,"diskReadBps":0,"diskWriteBps":151400.59940059943},{"t":37.046,"cpuPct":96.95431472081218,"memPct":34.37133963296114,"netRxBps":159065,"netTxBps":102194,"diskReadBps":0,"diskWriteBps":61440},{"t":38.047,"cpuPct":99.32432432432432,"memPct":34.39576752560837,"netRxBps":286142.85714285716,"netTxBps":75416.58341658342,"diskReadBps":130941.05894105896,"diskWriteBps":1698141.8581418584},{"t":39.049,"cpuPct":100,"memPct":34.13832196499922,"netRxBps":192968.0638722555,"netTxBps":124751.49700598803,"diskReadBps":0,"diskWriteBps":118546.90618762474},{"t":40.05,"cpuPct":100,"memPct":34.34762014920068,"netRxBps":167184.8151848152,"netTxBps":408247.7522477523,"diskReadBps":0,"diskWriteBps":331444.5554445555},{"t":41.05,"cpuPct":100,"memPct":34.01547409287631,"netRxBps":96024,"netTxBps":204712,"diskReadBps":0,"diskWriteBps":90112},{"t":42.051,"cpuPct":100,"memPct":34.32333882390934,"netRxBps":54032.96703296704,"netTxBps":224205.79420579423,"diskReadBps":32735.26473526474,"diskWriteBps":102297.70229770232},{"t":43.052,"cpuPct":100,"memPct":34.18060664717158,"netRxBps":19993.006993006995,"netTxBps":68291.7082917083,"diskReadBps":0,"diskWriteBps":503304.69530469534},{"t":44.053,"cpuPct":100,"memPct":34.1640689638494,"netRxBps":145174.82517482518,"netTxBps":170525.47452547454,"diskReadBps":69562.43756243757,"diskWriteBps":220963.03696303698},{"t":45.059,"cpuPct":86.06060606060606,"memPct":34.32834654190202,"netRxBps":208375.74552683896,"netTxBps":155710.7355864811,"diskReadBps":0,"diskWriteBps":40715.705765407554},{"t":46.06,"cpuPct":91.66666666666666,"memPct":34.04095238490738,"netRxBps":173912.08791208794,"netTxBps":277177.82217782224,"diskReadBps":0,"diskWriteBps":4542017.982017983},{"t":47.061,"cpuPct":81.13207547169812,"memPct":34.20486354457028,"netRxBps":101490.5094905095,"netTxBps":100945.05494505496,"diskReadBps":1661314.6853146856,"diskWriteBps":69562.43756243757},{"t":48.063,"cpuPct":75.90361445783132,"memPct":34.11758268414173,"netRxBps":35970.05988023952,"netTxBps":98889.22155688623,"diskReadBps":0,"diskWriteBps":208479.04191616765},{"t":49.064,"cpuPct":83.52272727272727,"memPct":34.307509549473934,"netRxBps":54384.61538461539,"netTxBps":641645.3546453547,"diskReadBps":36827.17282717283,"diskWriteBps":196411.58841158843},{"t":50.065,"cpuPct":83.03030303030303,"memPct":34.1874953128981,"netRxBps":55449.55044955046,"netTxBps":158422.57742257745,"diskReadBps":0,"diskWriteBps":155492.50749250752},{"t":51.067,"cpuPct":86.25,"memPct":34.13385166064478,"netRxBps":4765.469061876248,"netTxBps":76085.82834331338,"diskReadBps":0,"diskWriteBps":98107.78443113773},{"t":52.069,"cpuPct":100,"memPct":34.19242974721284,"netRxBps":157566.86626746508,"netTxBps":85552.89421157684,"diskReadBps":0,"diskWriteBps":4087.824351297405},{"t":53.07,"cpuPct":87.75510204081633,"memPct":34.356243195305154,"netRxBps":228585.4145854146,"netTxBps":109389.6103896104,"diskReadBps":0,"diskWriteBps":147308.6913086913},{"t":54.076,"cpuPct":96.17834394904459,"memPct":34.124544633546186,"netRxBps":181923.4592445328,"netTxBps":348347.91252485086,"diskReadBps":1946210.7355864812,"diskWriteBps":118075.54671968191},{"t":55.078,"cpuPct":100,"memPct":34.17813943001421,"netRxBps":81070.85828343313,"netTxBps":145530.9381237525,"diskReadBps":8175.64870259481,"diskWriteBps":118546.90618762474},{"t":56.079,"cpuPct":100,"memPct":34.152734421661094,"netRxBps":42502.49750249751,"netTxBps":492288.71128871135,"diskReadBps":0,"diskWriteBps":118665.33466533468},{"t":57.081,"cpuPct":100,"memPct":34.07222008749582,"netRxBps":36292.41516966068,"netTxBps":323766.46706586826,"diskReadBps":0,"diskWriteBps":102195.60878243513},{"t":58.082,"cpuPct":100,"memPct":34.277438813625196,"netRxBps":53986.01398601399,"netTxBps":123975.024975025,"diskReadBps":0,"diskWriteBps":2807048.951048951},{"t":59.084,"cpuPct":100,"memPct":34.23583811244696,"netRxBps":24888.22355289421,"netTxBps":80817.36526946108,"diskReadBps":0,"diskWriteBps":118546.90618762474},{"t":60.085,"cpuPct":100,"memPct":34.42388403004533,"netRxBps":169517.48251748254,"netTxBps":127610.38961038963,"diskReadBps":147308.6913086913,"diskWriteBps":106389.6103896104},{"t":61.086,"cpuPct":100,"memPct":34.09413190720039,"netRxBps":222006.99300699303,"netTxBps":167324.67532467534,"diskReadBps":0,"diskWriteBps":237330.66933066936},{"t":62.087,"cpuPct":100,"memPct":34.29270624652971,"netRxBps":153213.78621378622,"netTxBps":206121.87812187814,"diskReadBps":4091.9080919080925,"diskWriteBps":90021.97802197804},{"t":63.088,"cpuPct":99.23076923076923,"memPct":34.12916150525652,"netRxBps":100053.94605394607,"netTxBps":120843.15684315686,"diskReadBps":0,"diskWriteBps":225054.94505494507},{"t":64.089,"cpuPct":82.55813953488372,"memPct":34.10600386302695,"netRxBps":75577.42257742259,"netTxBps":679606.3936063937,"diskReadBps":0,"diskWriteBps":139124.87512487514},{"t":65.09,"cpuPct":88.73239436619718,"memPct":34.238793887457284,"netRxBps":38597.4025974026,"netTxBps":110564.43556443558,"diskReadBps":0,"diskWriteBps":118665.33466533468},{"t":66.091,"cpuPct":81.875,"memPct":34.032036204091135,"netRxBps":61844.15584415585,"netTxBps":66542.45754245755,"diskReadBps":0,"diskWriteBps":90021.97802197804},{"t":67.092,"cpuPct":96.84210526315789,"memPct":34.2319785054087,"netRxBps":20420.579420579423,"netTxBps":74430.56943056943,"diskReadBps":0,"diskWriteBps":32735.26473526474},{"t":68.095,"cpuPct":70.05347593582889,"memPct":34.11452919756083,"netRxBps":6744.765702891326,"netTxBps":133883.34995014957,"diskReadBps":4083.748753738784,"diskWriteBps":224606.18145563314},{"t":69.095,"cpuPct":77.84431137724552,"memPct":34.34859726490657,"netRxBps":260052,"netTxBps":145268,"diskReadBps":0,"diskWriteBps":487424},{"t":70.097,"cpuPct":97.72727272727273,"memPct":34.283252652075234,"netRxBps":253466.06786427146,"netTxBps":150330.33932135729,"diskReadBps":0,"diskWriteBps":49053.89221556886},{"t":71.098,"cpuPct":100,"memPct":34.14137545158013,"netRxBps":127741.25874125876,"netTxBps":364527.4725274726,"diskReadBps":249606.39360639363,"diskWriteBps":85930.06993006993},{"t":72.099,"cpuPct":100,"memPct":34.04105009647796,"netRxBps":59112.88711288712,"netTxBps":195139.86013986016,"diskReadBps":2266917.082917083,"diskWriteBps":98205.79420579421},{"t":73.102,"cpuPct":100,"memPct":34.29996133064594,"netRxBps":19828.514456630113,"netTxBps":429579.26221336,"diskReadBps":0,"diskWriteBps":122512.46261216352},{"t":74.105,"cpuPct":100,"memPct":34.097942658453356,"netRxBps":30340.97706879362,"netTxBps":127830.50847457629,"diskReadBps":69423.72881355933,"diskWriteBps":196019.94017946164},{"t":75.105,"cpuPct":100,"memPct":34.391346077039216,"netRxBps":77161,"netTxBps":635625,"diskReadBps":0,"diskWriteBps":172032},{"t":76.106,"cpuPct":100,"memPct":34.42705965608947,"netRxBps":113827.17282717284,"netTxBps":50247.75224775225,"diskReadBps":0,"diskWriteBps":441926.07392607396},{"t":77.108,"cpuPct":100,"memPct":34.35739130625957,"netRxBps":222744.51097804392,"netTxBps":88281.4371257485,"diskReadBps":12263.473053892216,"diskWriteBps":53141.716566866264},{"t":78.109,"cpuPct":100,"memPct":34.40903187131582,"netRxBps":251568.4315684316,"netTxBps":566895.104895105,"diskReadBps":175952.047952048,"diskWriteBps":126849.15084915086},{"t":79.11,"cpuPct":86.41975308641976,"memPct":34.34554377832566,"netRxBps":122602.39760239761,"netTxBps":380809.19080919086,"diskReadBps":28643.356643356645,"diskWriteBps":6587972.027972029},{"t":80.112,"cpuPct":81.28654970760235,"memPct":34.4064913704805,"netRxBps":59724.55089820359,"netTxBps":209398.20359281436,"diskReadBps":0,"diskWriteBps":110371.25748502994},{"t":81.113,"cpuPct":92.94871794871796,"memPct":34.29988804696799,"netRxBps":26396.6033966034,"netTxBps":79616.38361638362,"diskReadBps":0,"diskWriteBps":73654.34565434566},{"t":82.114,"cpuPct":100,"memPct":34.030717097888186,"netRxBps":12202.797202797205,"netTxBps":72395.6043956044,"diskReadBps":0,"diskWriteBps":16367.63236763237},{"t":83.115,"cpuPct":81.87134502923976,"memPct":34.28711225911349,"netRxBps":5774.225774225775,"netTxBps":67298.7012987013,"diskReadBps":69562.43756243757,"diskWriteBps":1579476.5234765236}],"startedAt":1759416696648},"meta":{"workers":1,"targetRps":40,"warmupSec":20,"durationSec":60,"endpoint":"http://127.0.0.1:8732","effectiveRps":"25.60","requests":1536,"success":1536,"failures":0,"p50":"3324.00","p95":"4164.00","p99":"4453.00"}};
+      const S = payload.series.samples;
+      const meta = payload.meta || {};
+      document.getElementById('meta').textContent = Object.entries(meta).map(([k,v])=>k+': '+v).join('  ·  ');
+
+      function drawLines(canvasId, seriesList, opts={}) {
+        const c = document.getElementById(canvasId);
+        const ctx = c.getContext('2d');
+        const w = c.width = c.clientWidth;
+        const h = c.height = c.clientHeight;
+        ctx.clearRect(0,0,w,h);
+        const padding = 28;
+        const xmin = 0;
+        const xmax = S.length ? S[S.length-1].t : 1;
+        let ymin = Infinity, ymax = -Infinity;
+        for (const s of seriesList) {
+          for (let i=0;i<S.length;i++) {
+            const v = s.accessor(S[i]);
+            if (v==null || !isFinite(v)) continue;
+            if (v<ymin) ymin=v; if (v>ymax) ymax=v;
+          }
+        }
+        if (!isFinite(ymin) || !isFinite(ymax) || ymin===ymax) { ymin=0; ymax=1; }
+        const sx = (x)=> padding + (x - xmin) / (xmax - xmin) * (w - 2*padding);
+        const sy = (y)=> h - padding - (y - ymin) / (ymax - ymin) * (h - 2*padding);
+        // axes
+        ctx.strokeStyle = '#aaa'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(padding, padding); ctx.lineTo(padding, h - padding); ctx.lineTo(w - padding, h - padding); ctx.stroke();
+        // labels
+        ctx.fillStyle = '#555'; ctx.font = '12px system-ui';
+        ctx.fillText(xmin.toFixed(0)+'s', padding, h-6);
+        ctx.fillText(xmax.toFixed(0)+'s', w - padding - 24, h-6);
+        ctx.fillText(ymin.toFixed(1), 4, h - padding);
+        ctx.fillText(ymax.toFixed(1), 4, padding + 12);
+        // lines
+        const colors = ['#1f77b4','#ff7f0e','#2ca02c','#d62728'];
+        seriesList.forEach((s, idx)=>{
+          ctx.strokeStyle = s.color || colors[idx%colors.length];
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          let started=false;
+          for (let i=0;i<S.length;i++) {
+            const v = s.accessor(S[i]);
+            if (v==null || !isFinite(v)) continue;
+            const x = sx(S[i].t), y = sy(v);
+            if (!started) { ctx.moveTo(x,y); started=true; } else { ctx.lineTo(x,y); }
+          }
+          ctx.stroke();
+        });
+        // legend
+        let lx = padding, ly = padding - 8;
+        seriesList.forEach((s, idx)=>{
+          const color = s.color || colors[idx%colors.length];
+          ctx.fillStyle = color; ctx.fillRect(lx, ly, 10, 2);
+          ctx.fillStyle = '#333'; ctx.fillText(' '+s.label, lx+12, ly+6);
+          lx += ctx.measureText(' '+s.label).width + 48;
+        });
+      }
+
+      drawLines('cpu', [{ label:'CPU %', accessor:(r)=>r.cpuPct, color:'#1f77b4' }]);
+      drawLines('mem', [{ label:'Mem %', accessor:(r)=>r.memPct, color:'#2ca02c' }]);
+      drawLines('net', [
+        { label:'RX', accessor:(r)=>r.netRxBps, color:'#1f77b4' },
+        { label:'TX', accessor:(r)=>r.netTxBps, color:'#ff7f0e' },
+      ]);
+      drawLines('disk', [
+        { label:'Read', accessor:(r)=>r.diskReadBps, color:'#1f77b4' },
+        { label:'Write', accessor:(r)=>r.diskWriteBps, color:'#d62728' },
+      ]);
+    </script>
+  </body>
+</html>
